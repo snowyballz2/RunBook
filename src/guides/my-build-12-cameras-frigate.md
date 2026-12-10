@@ -1704,6 +1704,22 @@ cameras:
 > [!WARNING]
 > Continuous recording eats disk fast — sizing the footage drive for it is the whole reason that disk sits apart from the mirror, on a board SATA port the host can still see (the HBA and its two mirror disks belong to the TrueNAS VM and vanish from the host). Frigate has a safety valve — when under an hour of space remains it deletes the oldest hour — but watch actual usage for a few days and size `days:` from that. The footage drive gets no redundancy and no offsite, by choice.
 
+### Review today's people on one camera
+The quick way to see every moment a person was on one camera, without scrubbing the day's recording. In **Frigate**, at `https://192.168.1.52:8971`:
+
+1. Click **Review** in the sidebar.
+2. Stay on the **Alerts** tab. A person counts as an alert in this build, because the config leaves Frigate's default in place.
+3. Click **All Cameras** and tick the one camera.
+4. Leave the date button on **Last 24 Hours**. For another day, click it and pick the date.
+5. Hover over a thumbnail to play its preview. On the phone, swipe it.
+6. Click a thumbnail to open the full recording at that moment.
+
+Three things that change what the list shows:
+
+- **Items you have already watched are missing** — hovering marks an item as reviewed. Click **Filter** and turn on **Show Reviewed**.
+- **Something other than people is in the list** — click **Filter** and, under **Labels**, leave only person ticked.
+- **Nothing under Alerts** — look on the **Detections** tab, which holds every tracked object that did not count as an alert.
+
 ## Wire it into the build
 
 ### Connect to Home Assistant over MQTT
