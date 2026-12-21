@@ -1263,7 +1263,7 @@ The dead-end gateway already stops the traffic; this step turns off the services
 - **Basic Services** (bottom of the sidebar) → the service-switch pane, one answer per row:
   - **SSH** → **off** — the port field beside it is inert while off
   - **Multicast/Broadcast Search** → **off** — only costs vendor tools' LAN auto-discovery; everything here goes by IP
-  - **CGI** → **off** — nothing in this build speaks it
+  - **CGI** → **off** on the four outdoor turrets — nothing speaks it to them. **On** for the `kitchen_turret` only: it is the camera's command interface, and Home Assistant uses it to switch that camera's profile at sunset and sunrise. With it off the camera answers every command address with `404 Not Found`, as seen here on 2026-12-21. It is login-gated like the web UI and trapped on the LAN by the dead gateway
   - **ONVIF** → **leave ON** — the actual ONVIF service; login-gated by the verification toggle on Platform Access, and cheap to keep for the talk-down work planned on the Automations page
   - **Genetec** → **off**
   - **Mobile Push Notifications** → **off** — the P2P app path's other half. The **Clear Subscription Info** button beside it wipes phone tokens from a past DMSS pairing; these cameras never met the app, so there is nothing to clear
