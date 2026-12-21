@@ -332,7 +332,9 @@ Seen here on 2026-12-21 on the kitchen turret: bands scrolled up the recorded ev
 6. For a light on a dimmer, lower it to its usual level, then its lowest, and watch at each.
 
 > [!NOTE]
-> What it was here: the kitchen's under-cabinet strips and the tray ceiling's strip, both LED and both usually on. The 60Hz setting was already in place and did not cancel them, because it only matches lights that pulse in step with the mains, and strip dimmers often pulse at a rate of their own. A longer fixed shutter on the camera was tried first, since it averages the pulsing out: **Mode → Manual** with **Shutter** at 1/60 s washed the picture out, because it was tried in a kitchen full of daylight. A fixed slow shutter can only suit the hours after dark, so the same test is repeated then. The cure goes here once it has been chosen.
+> What it was here: the kitchen's under-cabinet strips and the tray ceiling's strip, both LED and both usually on. The 60Hz setting was already in place and did not cancel them, because it only matches lights that pulse in step with the mains, and strip dimmers often pulse at a rate of their own. A longer fixed shutter on the camera was tried first, since it averages the pulsing out: **Mode → Manual** with **Shutter** at 1/60 s washed the picture out, because it was tried in a kitchen full of daylight. A fixed slow shutter can only suit the hours after dark, so the same test is repeated then.
+>
+> The plan, decided 2026-12-21: the camera keeps automatic exposure in its Day profile and gets the slow shutter in its Night profile, and Home Assistant switches between them at sunset and sunrise. The strips themselves are deliberately not the trigger — left on by accident in daylight, they would switch the camera to the slow shutter and wash the picture out. The steps go on the Cameras and Automations pages once the after-dark test has passed.
 
 ## Home Assistant
 
