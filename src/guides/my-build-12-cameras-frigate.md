@@ -1134,6 +1134,7 @@ Everything else on its Encode pane, main and sub, takes the identical values.
 - **Anti-flicker** → **60Hz**, actively set in **both profiles** — the **Day profile defaults to Outdoor on these turrets**, so it is a real edit there too, not a verify. 60Hz kills the banding 60Hz-mains lighting causes (the indoor camera's scrolling bands earlier in this build were exactly this) and costs nothing in sunlight; **Outdoor** bets no artificial light ever enters the frame, and porch lights lose that bet
 - **Only the Night profile gets edited** — the Day/Night handoff runs just Day and Night; the rest of the dropdown (General, Front Light, Strong Backlight, Low Illuminance, Custom…) are dormant presets, and Day stays auto because daylight makes fast shutters on its own
 - The **kitchen_turret keeps Auto exposure** — no IR to backstop a fast shutter (full-colour by design), so a forced 1/120 s in a dark kitchen yields black frames; its oversized sensor is the tool doing that job
+- The **kitchen_turret still gets Anti-flicker → 60Hz**, in both the Day and the Night profile, with **Mode** left on **Auto** — it is the one camera that sits under mains lighting all day, so it is the one most likely to show bands. Scrolling bands on it were reported on 2026-12-21; whether this setting cleared them goes here
 
 **Camera → Image → Illuminator:**
 
