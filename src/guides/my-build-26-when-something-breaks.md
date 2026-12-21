@@ -332,7 +332,7 @@ Seen here on 2026-12-21 on the kitchen turret: bands scrolled up the recorded ev
 6. For a light on a dimmer, lower it to its usual level, then its lowest, and watch at each.
 
 > [!NOTE]
-> What it was here: the kitchen's under-cabinet strips and the tray ceiling's strip, both LED and both usually on. The 60Hz setting was already in place and did not cancel them, because it only matches lights that pulse in step with the mains, and strip dimmers often pulse at a rate of their own. The cure goes here once it has been chosen.
+> What it was here: the kitchen's under-cabinet strips and the tray ceiling's strip, both LED and both usually on. The 60Hz setting was already in place and did not cancel them, because it only matches lights that pulse in step with the mains, and strip dimmers often pulse at a rate of their own. A longer fixed shutter on the camera was tried first, since it averages the pulsing out: **Mode → Manual** with **Shutter** at 1/60 s washed the picture out, because this camera's lens lets in too much light for a shutter that slow in a lit kitchen. The cure goes here once it has been chosen.
 
 ## Home Assistant
 
