@@ -725,6 +725,112 @@ The rule, part by part:
 >       media_content_type: music
 > ```
 
+### Switch the kitchen camera's profile with the sun
+The kitchen's LED strips put dark bands scrolling up the kitchen turret's evening recordings. The Cameras page gives that camera a Night profile with a slow shutter that clears them, and this rule moves the camera onto it at sunset and back to Day at sunrise. The sun is the trigger on purpose, not the strips: strips left on by accident in daylight would switch the camera to the slow shutter and wash the picture out.
+
+The camera takes the switch as a web command, proven here from the Mac on 2026-12-21. This firmware wants the newer form of it: a mode number and the profile's name. Three things have to be in place first, all on the Cameras page:
+
+- **CGI** is on for the kitchen turret, under **Network Settings → Basic Services**.
+- **The Night profile** holds the slow shutter.
+- **Time Plan Settings** on the camera stay on Day.
+
+Home Assistant sends web commands from its `configuration.yaml` file, which this build has not touched until now. Install the editor for it, in **Home Assistant**:
+
+1. Go to **Settings → Apps → Install app**.
+2. Open **File editor** and click **Install**.
+3. On its **Info** tab, click **Start**.
+4. Click **Open Web UI**.
+
+Give Home Assistant the camera's password, in the **File editor**:
+
+5. Click the folder icon at the top left and open `secrets.yaml`.
+6. Add this line at the end, swapping `TURRET-PASS` for the turrets' shared admin password and keeping the quotes:
+
+```yaml
+turret_password: 'TURRET-PASS'
+```
+
+7. Click the save icon.
+
+Define the two commands:
+
+8. Click the folder icon and open `configuration.yaml`.
+9. Add this block at the end:
+
+```yaml
+rest_command:
+  kitchen_turret_night:
+    url: "http://192.168.1.76/cgi-bin/configManager.cgi?action=setConfig&VideoInMode[0].Mode=4&VideoInMode[0].ConfigEx=Night"
+    authentication: digest
+    username: admin
+    password: !secret turret_password
+    skip_url_encoding: true
+  kitchen_turret_day:
+    url: "http://192.168.1.76/cgi-bin/configManager.cgi?action=setConfig&VideoInMode[0].Mode=3&VideoInMode[0].ConfigEx=Day"
+    authentication: digest
+    username: admin
+    password: !secret turret_password
+    skip_url_encoding: true
+```
+
+10. Click the save icon.
+11. Go to **Settings → Tools → YAML** and click **Check configuration**. It must come back valid before the next step.
+12. Go to **Settings → System**, click the power icon at the top right, then **Restart Home Assistant**, then **Restart**.
+
+Prove both commands before automating them, with the kitchen turret's live view open in Frigate:
+
+13. Go to **Settings → Tools → Actions**.
+14. Type `rest_command.kitchen_turret_night` and click **Perform action**. The picture changes to the Night profile within a few seconds — washed out by day, clean of bands after dark.
+15. Type `rest_command.kitchen_turret_day` and click **Perform action**. The picture returns to normal.
+
+Then the rule, pasted through **Edit in YAML** like the others on this page:
+
+```yaml
+alias: Kitchen camera — night profile with the sun
+triggers:
+  - trigger: sun
+    event: sunset
+    id: night
+  - trigger: sun
+    event: sunrise
+    id: day
+  - trigger: homeassistant
+    event: start
+actions:
+  - choose:
+      - conditions:
+          - condition: trigger
+            id: night
+        sequence:
+          - action: rest_command.kitchen_turret_night
+      - conditions:
+          - condition: trigger
+            id: day
+        sequence:
+          - action: rest_command.kitchen_turret_day
+    default:
+      - if:
+          - condition: state
+            entity_id: sun.sun
+            state: below_horizon
+        then:
+          - action: rest_command.kitchen_turret_night
+        else:
+          - action: rest_command.kitchen_turret_day
+mode: single
+```
+
+What each part is for:
+
+- **`authentication: digest`** — the login style these cameras use. Without it the camera refuses the command.
+- **`skip_url_encoding: true`** — sends the square brackets in the address as they are, which is how the camera expects them.
+- **The two mode numbers** — mode 4 with Night is what switched this camera to Night, and mode 3 with Day is what put it back the way it was found. The camera answered `OK` to both.
+- **The start trigger** — if the server is down at sunset or sunrise, Home Assistant sets the right profile when it comes back, by where the sun is.
+- **The single quotes in `secrets.yaml`** — they let the password hold any character except a single quote of its own.
+
+> [!NOTE]
+> If the kitchen is still bright enough at sunset to wash out, give the sunset trigger an `offset`, the way the shades rule below does: `offset: "00:20:00"` switches twenty minutes after sunset.
+
 ## Motorized shades
 
 Every shade in this build is a **SmartWings** — most **PoE** (wired), a few **battery**. Both are Matter under the hood, so Home Assistant sees one uniform set of `cover` entities: identical open/close/set-position controls whether the motor is wired or battery.
