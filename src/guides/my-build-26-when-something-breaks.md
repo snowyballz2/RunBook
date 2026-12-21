@@ -321,6 +321,19 @@ pct reboot 102
 >
 > If `oom-kill` keeps appearing with CUDA healthy, the container's 4 GB cap is genuinely too small — raise it in Proxmox under **102 → Resources → Memory** to 8 GB.
 
+### A camera's recordings show dark bands scrolling up the picture
+Seen here on 2026-12-21 on the kitchen turret: bands scrolled up the recorded events while the live view looked clean. Scrolling bands are a light pulsing faster than the eye can see, caught by the camera's shutter. They are not a recording fault — Frigate saves the camera's main stream untouched, so live and recorded are the same video, and live looked clean only because other lights were on when it was checked.
+
+1. In **Frigate → Review**, click the event's thumbnail to open the full recording. Bands seen only in the small clip that plays on hover are that preview's heavy compression, and nothing is wrong.
+2. In the **camera's own web UI**, open **Camera → Image → Customized Scene**, pick the profile the camera runs, and confirm **Exposure → Anti-flicker** reads **60Hz**. The kitchen turret runs **Day** around the clock.
+3. Open the camera's live view in **Frigate**.
+4. Turn the room's lights off.
+5. Turn on one light or group at a time, at full brightness, and watch for ten seconds.
+6. For a light on a dimmer, lower it to its usual level, then its lowest, and watch at each.
+
+> [!NOTE]
+> What it was here: the kitchen's under-cabinet strips and the tray ceiling's strip, both LED and both usually on. The 60Hz setting was already in place and did not cancel them, because it only matches lights that pulse in step with the mains, and strip dimmers often pulse at a rate of their own. The cure goes here once it has been chosen.
+
 ## Home Assistant
 
 ### Home Assistant is unreachable and its console says "You are in rescue mode"
